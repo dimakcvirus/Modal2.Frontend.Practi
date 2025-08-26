@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 import { Routes, Route, Link } from 'react-router-dom';
-import { Header } from './components';
+import { Header, Footer } from './components';
 
 const Content = styled.div`
     padding: 120px 0;
@@ -18,8 +18,6 @@ const AppColumn = styled.div`
     margin: 0 auto;
     background-color: #fff;
 `;
-
-const Footer = () => <div>Футер</div>;
 
 function Blog() {
     return (
