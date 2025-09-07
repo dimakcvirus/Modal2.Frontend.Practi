@@ -6,4 +6,5 @@ export const ROLE = {
     MODERATOR: 1,
     // Роль "Читатель" (обычный пользователь)
     READER: 2,
+    GUEST: 3,
 };

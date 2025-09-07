@@ -3,5 +3,5 @@ export const getUsers = () =>
     // Делаем GET-запрос на /users
     fetch('http://localhost:3005/users').then(
         // ❌ Ошибка: здесь нужно вызвать loadedUsers.json(), а не просто вернуть функцию
-        (loadedUsers) => loadedUsers.json,
+        (loadedUsers) => loadedUsers.json(),
     );

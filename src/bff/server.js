@@ -3,10 +3,14 @@ import { getUser } from './get-user';
 // Импорт функции добавления нового пользователя
 import { addUser } from './add-user';
 // ❌ Ошибка: импортируется createSession из 'react-router', а не из своего кода
-import { createSession } from 'react-router';
+import { sessions } from './sessions';
+//import { createSession } from 'react-router';
 
 // Объект server, внутри бизнес-логика
 export const server = {
+    async logout(session) {
+        session.remove();
+    },
     // Метод авторизации пользователя
     async authorize(authLogin, authPassword) {
         // Получаем пользователя по логину
@@ -31,7 +35,12 @@ export const server = {
         // Если всё хорошо — создаём сессию для пользователя
         return {
             error: null,
-            res: createSession(user.role_id),
+            res: {
+                id: user.id,
+                login: user.login,
+                roleId: user.role_id,
+                session: sessions.create(user),
+            },
         };
     },
 
@@ -53,7 +62,12 @@ export const server = {
         // ❌ Тут ошибка: user всегда undefined, нужно взять только что созданного
         return {
             error: null,
-            res: createSession(user.role_id),
+            res: {
+                id: user.id,
+                login: user.login,
+                roleId: user.role_id,
+                session: sessions.create(user),
+            },
         };
     },
 };

@@ -1,10 +1,10 @@
 {
     "users": [
         {
-            "id": "123",
-            "login": "123",
-            "password": "123",
-            "registed_at": "123",
+            "id": "001",
+            "login": "anton",
+            "password": "123456",
+            "registed_at": "2050-09-22",
             "role_id": 0
         }
     ],
