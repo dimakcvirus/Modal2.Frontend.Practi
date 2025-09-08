@@ -47,8 +47,8 @@ export const server = {
     // Метод регистрации пользователя
     async register(regLogin, regPassword) {
         // Проверяем, существует ли пользователь с таким логином
-        const user = await getUser(regLogin);
-        if (user) {
+        const existedUser = await getUser(regLogin);
+        if (existedUser) {
             // Если логин занят — возвращаем ошибку
             return {
                 error: 'Такой логин уже занят',
@@ -57,7 +57,7 @@ export const server = {
         }
 
         // Если логин свободен — добавляем нового пользователя
-        await addUser(regLogin, regPassword);
+        const user = await addUser(regLogin, regPassword);
 
         // ❌ Тут ошибка: user всегда undefined, нужно взять только что созданного
         return {

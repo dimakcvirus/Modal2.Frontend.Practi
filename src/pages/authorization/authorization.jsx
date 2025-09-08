@@ -5,7 +5,8 @@ import { server } from '../../bff';
 import styled from 'styled-components';
 import { useEffect, useState } from 'react';
 import { useDispatch, useStore, useSelector } from 'react-redux';
-import { Button, H2, Input } from '../../components';
+import { AuthFormError, Button, H2, Input } from '../../components';
+import { useResetForm } from '../../hooks';
 import { Link, Navigate } from 'react-router-dom';
 import { ACTION_TYPE, setUser } from '../../actions';
 import { selectUseRole } from '../../selectors';
@@ -35,12 +36,6 @@ const StyledLink = styled(Link)`
     margin: 20px 0;
     font-size: 18px;
 `;
-const ErrorMessage = styled.div`
-    background-color: #fcadad;
-    font-size: 18px;
-    margin: 10px 0 0;
-    padding: 10px;
-`;
 
 const AuthorizationContainer = ({ className }) => {
     const {
@@ -63,23 +58,9 @@ const AuthorizationContainer = ({ className }) => {
     //Чтобы изменить это состояние, нельзя просто напрямую его менять — нужно отправить action (объект с типом и данными).
     //Делается это с помощью dispatch.
 
-    const store = useStore();
     const roleId = useSelector(selectUseRole);
 
-    useEffect(() => {
-        let currentWaslogout = store.getState().app.wasLogout;
-
-        const unsubscirbe = store.subscribe(() => {
-            let previousWasLogout = currentWaslogout;
-            currentWaslogout = store.getState().app.wasLogout;
-
-            if (currentWaslogout !== previousWasLogout) {
-                reset();
-            }
-        });
-
-        return unsubscirbe;
-    }, [reset, store]);
+    useResetForm(reset);
     const onSubmit = ({ login, password }) => {
         server.authorize(login, password).then(({ error, res }) => {
             if (error) {
@@ -118,7 +99,7 @@ const AuthorizationContainer = ({ className }) => {
                 <Button type="submit" disabled={!!formError}>
                     Авторизоватся
                 </Button>
-                {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
+                {errorMessage && <AuthFormError>{errorMessage}</AuthFormError>}
                 <StyledLink to="/register">Регистрация</StyledLink>
             </form>
         </div>
