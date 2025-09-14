@@ -1,5 +1,5 @@
 import { ACTION_TYPE } from '../actions';
-import { ROLE } from '../bff/constanst/role';
+import { ROLE } from '../constanst';
 
 const initialUserState = {
     id: null,

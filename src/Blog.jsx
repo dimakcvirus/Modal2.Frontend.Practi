@@ -1,9 +1,9 @@
 import styled from 'styled-components';
 import { Routes, Route, Link } from 'react-router-dom';
 import { Header, Footer } from './components';
-import { Authorization, Registration } from './pages';
+import { Authorization, Registration, Users } from './pages';
 
-const Content = styled.div`
+const Page = styled.div`
     padding: 120px 0;
 `;
 const H2 = styled.h2`
@@ -24,17 +24,17 @@ function Blog() {
     return (
         <AppColumn>
             <Header />
-            <Content>
+            <Page>
                 <Routes>
                     <Route path="/" element={<div>Главная страница</div>} />
                     <Route path="/login" element={<Authorization />} />
                     <Route path="/register" element={<Registration />} />
-                    <Route path="/users" element={<div>Пользователи</div>} />
+                    <Route path="/users" element={<Users />} />
                     <Route path="/post" element={<div>Нвоая статья</div>} />
                     <Route path="/post/:postId" element={<div>Статья</div>} />
                     <Route path="*" element={<div>Ошибка</div>} />
                 </Routes>
-            </Content>
+            </Page>
             <Footer />
         </AppColumn>
     );

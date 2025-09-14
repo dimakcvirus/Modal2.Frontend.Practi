@@ -10,7 +10,7 @@ import { useResetForm } from '../../hooks';
 import { Link, Navigate } from 'react-router-dom';
 import { ACTION_TYPE, setUser } from '../../actions';
 import { selectUseRole } from '../../selectors';
-import { ROLE } from '../../bff/constanst';
+import { ROLE } from '../../constanst';
 
 const authFormSchema = yup.object().shape({
     login: yup
@@ -35,6 +35,7 @@ const StyledLink = styled(Link)`
     text-decoration: underline;
     margin: 20px 0;
     font-size: 18px;
+    text-al
 `;
 
 const AuthorizationContainer = ({ className }) => {

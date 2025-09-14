@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { Icon, Button } from '../../../../components';
 import { Link, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { ROLE } from '../../../../bff/constanst';
+import { ROLE } from '../../../../constanst';
 import {
     selectUseRole,
     selectUserLogin,
@@ -18,12 +18,6 @@ const RightAligned = styled.div`
 const UserName = styled.div`
     font-size: 18px;
     font-weight: bold;
-`;
-
-const StyledIcon = styled.div`
-    &:hover {
-        cursor: pointer;
-    }
 `;
 
 const ControlPanelContainer = ({ className }) => {
@@ -43,20 +37,22 @@ const ControlPanelContainer = ({ className }) => {
                 ) : (
                     <>
                         <UserName>{login}</UserName>
-                        <StyledIcon>
-                            <Icon
-                                id="fa-sign-out"
-                                margin="0 0 0 10px"
-                                onClick={() => dispatch(logout(session))}
-                            />
-                        </StyledIcon>
+
+                        <Icon
+                            id="fa-sign-out"
+                            margin="0 0 0 10px"
+                            onClick={() => dispatch(logout(session))}
+                        />
                     </>
                 )}
             </RightAligned>
             <RightAligned>
-                <StyledIcon onClick={() => navigate(-1)}>
-                    <Icon id="fa-backward" margin="10px 0 0 0" />
-                </StyledIcon>
+                <Icon
+                    id="fa-backward"
+                    margin="10px 0 0 0"
+                    onClick={() => navigate(-1)}
+                />
+
                 <Link to="/post">
                     <Icon id="fa-file" margin="10px 0 0 10px" />
                 </Link>

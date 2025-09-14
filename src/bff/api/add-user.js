@@ -1,5 +1,5 @@
 // Импорт функции генерации даты регистрации
-import { generateDate } from './generate-date';
+import { generateDate } from '../utils/generate-date';
 
 // Функция добавления нового пользователя в json-server (db.json)
 export const addUser = (login, password) =>

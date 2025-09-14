@@ -10,7 +10,7 @@ import { useResetForm } from '../../hooks';
 import { Navigate } from 'react-router-dom';
 import { ACTION_TYPE, setUser } from '../../actions';
 import { selectUseRole } from '../../selectors';
-import { ROLE } from '../../bff/constanst';
+import { ROLE } from '../../constanst';
 
 const regFormSchema = yup.object().shape({
     login: yup
