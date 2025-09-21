@@ -1,10 +1,14 @@
+import {useLayoutEffect} from 'react'
 import styled from 'styled-components';
 import { Routes, Route, Link } from 'react-router-dom';
+import {useDispatch} from 'react-redux'
 import { Header, Footer } from './components';
-import { Authorization, Registration, Users } from './pages';
+import { Authorization, Post, Registration, Users } from './pages';
+import {setUser} from './actions'
+import { sessions } from './bff/sessions';
 
 const Page = styled.div`
-    padding: 120px 0;
+    padding: 120px 0 20px;
 `;
 const H2 = styled.h2`
     text-align: center;
@@ -21,6 +25,16 @@ const AppColumn = styled.div`
 `;
 
 function Blog() {
+    const dispatch = useDispatch()
+    useLayoutEffect(()=>{
+        const currentUserDataJSON = sessionStorage.getItem('userData')
+
+        if(!currentUserDataJSON){
+            return
+        }
+            const currentUserData = JSON.parse(currentUserDataJSON)
+        dispatch(setUser({...currentUserData, roleId: Number(currentUserData.roleId)}))
+    },[dispatch])
     return (
         <AppColumn>
             <Header />
@@ -31,7 +45,7 @@ function Blog() {
                     <Route path="/register" element={<Registration />} />
                     <Route path="/users" element={<Users />} />
                     <Route path="/post" element={<div>Нвоая статья</div>} />
-                    <Route path="/post/:postId" element={<div>Статья</div>} />
+                    <Route path="/post/:id" element={<Post />} />
                     <Route path="*" element={<div>Ошибка</div>} />
                 </Routes>
             </Page>

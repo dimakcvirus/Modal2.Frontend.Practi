@@ -22,7 +22,6 @@ const UsersContainer = ({ className }) => {
                 setErrorMessage(usersRes.error || rolesRes.error);
                 return;
             }
-            console.log(usersRes);
             setUsers(usersRes.res);
             setRoles(rolesRes.res);
         });

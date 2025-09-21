@@ -55,6 +55,7 @@ const RegistrationContainer = ({ className }) => {
     //В Redux есть store — единый объект, где хранится состояние приложения.
     //Чтобы изменить это состояние, нельзя просто напрямую его менять — нужно отправить action (объект с типом и данными).
     //Делается это с помощью dispatch.
+    sessionStorage.setItem('userData',JSON.stringify(res))
 
     const roleId = useSelector(selectUseRole);
     useResetForm(reset);

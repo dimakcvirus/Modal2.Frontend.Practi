@@ -26,38 +26,43 @@ const ControlPanelContainer = ({ className }) => {
     const roleId = useSelector(selectUseRole);
     const login = useSelector(selectUserLogin);
     const session = useSelector(selectUserSession);
-    console.log('roleId:', roleId, 'GUEST:', ROLE.GUEST);
+
+    const onLogout = () => {
+        dispatch(logout(session))
+        sessionStorage.removeItem('userData');
+    };
+
     return (
         <div className={className}>
             <RightAligned>
                 {roleId === ROLE.GUEST ? (
                     <Button>
-                        <Link to="login">Войти</Link>
+                        <Link to='login'>Войти</Link>
                     </Button>
                 ) : (
                     <>
                         <UserName>{login}</UserName>
 
                         <Icon
-                            id="fa-sign-out"
-                            margin="0 0 0 10px"
-                            onClick={() => dispatch(logout(session))}
+                            id='fa-sign-out'
+                            margin='0 0 0 10px'
+                            onClick={onLogout}
                         />
                     </>
                 )}
             </RightAligned>
             <RightAligned>
                 <Icon
-                    id="fa-backward"
-                    margin="10px 0 0 0"
+                    id='fa-backward'
+                    margin='10px 0 0 0'
                     onClick={() => navigate(-1)}
                 />
 
-                <Link to="/post">
-                    <Icon id="fa-file" margin="10px 0 0 10px" />
+                <Link to='/post'>
+                    <Icon id='fa-file' margin='10px 0 0 10px' />
                 </Link>
-                <Link to="/users">
-                    <Icon id="fa-users" margin="10px 0 0 10px" />
+                <Link to='/users'>
+                    <Icon id='fa-users' margin='10px 0 0 10px' />
                 </Link>
             </RightAligned>
         </div>
