@@ -67,13 +67,6 @@
     {
       "author_id": "001",
       "post_id": "001",
-      "published_at": "2059-11-03 14:32",
-      "content": "kljkljkl",
-      "id": 1
-    },
-    {
-      "author_id": "001",
-      "post_id": "001",
       "published_at": "2040-06-23 06:59",
       "content": "sdfgsdfg",
       "id": 2
@@ -84,13 +77,6 @@
       "published_at": "2048-02-27 23:00",
       "content": "sdfgsdfg",
       "id": 3
-    },
-    {
-      "author_id": "001",
-      "post_id": "001",
-      "published_at": "2048-04-25 10:46",
-      "content": "мой комментарий",
-      "id": 4
     }
   ],
   "sessions": [
