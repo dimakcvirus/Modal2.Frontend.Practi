@@ -1,55 +1,61 @@
 import styled from 'styled-components';
-import {useRef} from 'react';
-import { useDispatch } from 'react-redux'
-import {useNavigate} from 'react-router-dom';
+import { useLayoutEffect, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import { H2, Icon, Input } from '../../../../components';
-import {SpecialPanel} from '../special-panel/special-panel';
-import {sanitizeContent} from './utils';
-import { savePostAsync} from '../../../../actions';
+import { SpecialPanel } from '../special-panel/special-panel';
+import { sanitizeContent } from './utils';
+import { savePostAsync } from '../../../../actions';
 import { useServerRequest } from '../../../../hooks';
 
-const PostFormContainer = ({ className,
-                                  post: { id, title, imageUrl, content, publishedAt },
-                              }) => {
-
-    const imageRef = useRef(null);
-    const titleRef = useRef(null);
+const PostFormContainer = ({
+                               className,
+                               post: { id, title, imageUrl, content, publishedAt },
+                           }) => {
+const [imageUrlValue, setImageUrlValue] = useState(imageUrl)
+    const [titleValue, setTitleValue] = useState(title)
     const contentRef = useRef(null);
 
-    const dispatch = useDispatch()
-    const navigate = useNavigate()
-    const requestServer = useServerRequest()
-    const onSave = () =>{
+    useLayoutEffect(()=>{
+        setImageUrlValue(imageUrl);
+        setTitleValue(title);
+    },[imageUrl,title])
 
-        const newImageUrl = imageRef.current.value;
-        const newTitle = titleRef.current.value;
+    const dispatch = useDispatch();
+    const navigate = useNavigate();
+    const requestServer = useServerRequest();
+    const onSave = () => {
+
         const newContent = sanitizeContent(contentRef.current.innerHTML);
 
-        console.log(newImageUrl, newTitle, newContent)
 
         dispatch(
             savePostAsync(requestServer, {
                 id,
-                imageUrl: newImageUrl,
-                title: newTitle,
-                content:newContent
+                imageUrl: imageUrlValue,
+                title: titleValue,
+                content: newContent,
             }),
-        ).then(()=> navigate(`/post/${id}`))
+        ).then(({id}) => navigate(`/post/${id}`));
 
-    }
+    };
+    const onImageChange = ({ target}) => setImageUrlValue(target.value)
+    const onTitleChange = ({target}) => setTitleValue(target.value)
     return (
         <div className={className}>
-            <Input ref={imageRef}  defaultValue={imageUrl} placeholder='Изображение...'/>
-            <Input ref={titleRef} defaultValue={title} placeholder='Заголовок...'/>
+            <Input value={imageUrlValue} placeholder='Изображение...' onChange={onImageChange} />
+            <Input value={titleValue} placeholder='Заголовок...' onChange={onTitleChange}/>
 
-            <SpecialPanel publishedAt={publishedAt}   margin='20px 0'
-            editButton={
-                <Icon
-                    id='fa-floppy-disk'
-                    margin=' 0 10px 0 10px'
-                    onClick={onSave}
-                />
-            }
+            <SpecialPanel
+                id={id}
+                publishedAt={publishedAt}
+                margin='20px 0'
+                editButton={
+                    <Icon
+                        id='fa-floppy-disk'
+                        onClick={onSave}
+                    />
+                }
             />
             <div
                 ref={contentRef}
@@ -69,6 +75,9 @@ export const PostForm = styled(PostFormContainer)`
 
     & .post-text {
         fonst-size: 18px;
+        white-space: pre-line;
+        border: 1px solid #000;
+        min-width:80px;
         white-space: pre-line;
     }
 `;

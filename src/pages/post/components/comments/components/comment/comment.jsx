@@ -7,6 +7,7 @@ import { useServerRequest } from '../../../../../../hooks';
 const CommentContainer = ({ className, postId, id, author, publishedAt, content }) => {
     const dispatch = useDispatch();
     const requestServer = useServerRequest();
+
     const onCommentRemove = (id) => {
         dispatch(openModal({
             text: 'Удалить комментарий ?',
@@ -16,8 +17,6 @@ const CommentContainer = ({ className, postId, id, author, publishedAt, content 
             },
             onCancel: () => dispatch(CLOSE_MODAL),
         }));
-
-
     };
 
     return (
@@ -25,8 +24,8 @@ const CommentContainer = ({ className, postId, id, author, publishedAt, content 
             <div className='comment'>
 
                 <div className='information-panel'>
-                    <div className='author'><Icon id='fa-user' size='18px' margin='0 10px 0 0' />{author}</div>
-                    <div className='publishedAt'><Icon id='fa-calendar-days' size='18px'
+                    <div className='author'><Icon id='fa-user'inactive={true} size='18px' margin='0 10px 0 0' />{author}</div>
+                    <div className='publishedAt'><Icon id='fa-calendar-days' inactive={true} size='18px'
                                                        margin=' 0 10px 0 0' />{publishedAt}</div>
                 </div>
                 <div className='comment-text'>{content}</div>
