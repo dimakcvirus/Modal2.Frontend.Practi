@@ -1,11 +1,11 @@
 import { ACTION_TYPE } from '../actions/action-type';
 const initialAppState = {
     wasLogout: false,
-    modal:{
-        isOpen:false,
+    modal: {
+        isOpen: false,
         text: '',
-        onConfirm: ()=>{},
-        onCancel: ()=>{},
+        onConfirm: () => {},
+        onCancel: () => {},
     },
 };
 
@@ -22,12 +22,12 @@ export const appReducer = (state = initialAppState, action) => {
                 modal: {
                     ...state.modal,
                     ...action.payload,
-                    isOpen:true,
-                }
+                    isOpen: true,
+                },
             };
 
         case ACTION_TYPE.CLOSE_MODAL:
-            return initialAppState
+            return initialAppState;
 
         default:
             return state;

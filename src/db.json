@@ -84,7 +84,22 @@
       "id": "uuVvsXE"
     }
   ],
-  "comments": [],
+  "comments": [
+    {
+      "author_id": "001",
+      "post_id": "jyrAYO2",
+      "published_at": "2037-05-13 22:30",
+      "content": "первый комментарай \n",
+      "id": 1
+    },
+    {
+      "author_id": "001",
+      "post_id": "jyrAYO2",
+      "published_at": "2035-04-08 12:07",
+      "content": "второй комментарий ",
+      "id": 2
+    }
+  ],
   "sessions": [
     {
       "hash": "0.66196507912602364775978003308409824967384338378906",

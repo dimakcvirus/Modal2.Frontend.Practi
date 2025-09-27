@@ -7,7 +7,6 @@ export const fetchPost = async (postId) => {
     const users = await getUsers();
 
     const commentsWithAuthor = comments.map((comment) => {
-
         const user = users.find(({ id }) => id === comment.authorId);
 
         return {
@@ -16,7 +15,7 @@ export const fetchPost = async (postId) => {
         };
     });
 
-console.log(commentsWithAuthor)
+    console.log(commentsWithAuthor);
 
     return {
         error: null,

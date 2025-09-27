@@ -1,7 +1,7 @@
 import { generateDate } from '../utils/generate-date';
 
 // Функция добавления нового пользователя в json-server (db.json)
-export const addPost = ({imageUrl, title, content}) =>
+export const addPost = ({ imageUrl, title, content }) =>
     // Отправляем POST-запрос на эндпоинт /users
     fetch('http://localhost:3005/posts', {
         // Метод запроса
@@ -17,4 +17,4 @@ export const addPost = ({imageUrl, title, content}) =>
             title,
             content,
         }),
-    }).then((createdPost)=> createdPost.json())
+    }).then((createdPost) => createdPost.json());

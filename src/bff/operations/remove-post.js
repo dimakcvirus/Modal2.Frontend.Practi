@@ -15,7 +15,9 @@ export const removePost = async (hash, id) => {
 
     await deletePost(id);
     const comments = await getComments(id);
-   await Promise.all(comments.map(({ id: commentId }) => deleteComment(commentId)));
+    await Promise.all(
+        comments.map(({ id: commentId }) => deleteComment(commentId)),
+    );
 
     return {
         error: null,

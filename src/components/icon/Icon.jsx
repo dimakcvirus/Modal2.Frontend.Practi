@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 
-const IconContainer = ({ className, id,inactive, ...props }) => (
-    <div className={className}  {...props}>
+const IconContainer = ({ className, id, inactive, ...props }) => (
+    <div className={className} {...props}>
         <i className={`fa ${id}`} aria-hidden="true"></i>
     </div>
 );
@@ -12,6 +12,6 @@ export const Icon = styled(IconContainer)`
     color: ${({ disabled }) => (disabled ? '#ccc' : '#000')};
 
     &:hover {
-        cursor: ${({inactive})=> inactive ?  'default': 'pointer'};
+        cursor: ${({ inactive }) => (inactive ? 'default' : 'pointer')};
     }
 `;

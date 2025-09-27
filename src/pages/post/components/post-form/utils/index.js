@@ -1,1 +1,1 @@
-export  * from './sanitize-content'
+export * from './sanitize-content';

@@ -1,4 +1,3 @@
-
-export const removePostAsync = (requestServer,id)=> ( )=> {
-   return  requestServer('removePost', id)
-}
+export const removePostAsync = (requestServer, id) => () => {
+    return requestServer('removePost', id);
+};

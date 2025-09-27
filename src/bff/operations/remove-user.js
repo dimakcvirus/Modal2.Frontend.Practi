@@ -5,13 +5,13 @@ import { sessions } from '../sessions';
 export const removeUser = async (hash, userId) => {
     const accessRoles = [ROLE.ADMIN];
 
-    const access = await sessions.access(hash,accessRoles)
+    const access = await sessions.access(hash, accessRoles);
 
-    if(!access) {
+    if (!access) {
         return {
-            error:'Доступ запрещен',
-            res: null
-        }
+            error: 'Доступ запрещен',
+            res: null,
+        };
     }
 
     deleteUser(userId);

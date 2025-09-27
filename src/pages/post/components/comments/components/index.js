@@ -1,1 +1,1 @@
-export * from './comment/comment'
+export * from './comment/comment';

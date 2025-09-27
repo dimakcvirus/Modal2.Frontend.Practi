@@ -28,7 +28,7 @@ const ControlPanelContainer = ({ className }) => {
     const session = useSelector(selectUserSession);
 
     const onLogout = () => {
-        dispatch(logout(session))
+        dispatch(logout(session));
         sessionStorage.removeItem('userData');
     };
 
@@ -37,15 +37,15 @@ const ControlPanelContainer = ({ className }) => {
             <RightAligned>
                 {roleId === ROLE.GUEST ? (
                     <Button>
-                        <Link to='login'>Войти</Link>
+                        <Link to="login">Войти</Link>
                     </Button>
                 ) : (
                     <>
                         <UserName>{login}</UserName>
 
                         <Icon
-                            id='fa-sign-out'
-                            margin='0 0 0 10px'
+                            id="fa-sign-out"
+                            margin="0 0 0 10px"
                             onClick={onLogout}
                         />
                     </>
@@ -53,16 +53,16 @@ const ControlPanelContainer = ({ className }) => {
             </RightAligned>
             <RightAligned>
                 <Icon
-                    id='fa-backward'
-                    margin='10px 0 0 0'
+                    id="fa-backward"
+                    margin="10px 0 0 0"
                     onClick={() => navigate(-1)}
                 />
 
-                <Link to='/post'>
-                    <Icon id='fa-file' margin='10px 0 0 10px' />
+                <Link to="/post">
+                    <Icon id="fa-file" margin="10px 0 0 10px" />
                 </Link>
-                <Link to='/users'>
-                    <Icon id='fa-users' margin='10px 0 0 10px' />
+                <Link to="/users">
+                    <Icon id="fa-users" margin="10px 0 0 10px" />
                 </Link>
             </RightAligned>
         </div>

@@ -1,7 +1,7 @@
 import { generateDate } from '../utils/generate-date';
 
 // Функция добавления нового пользователя в json-server (db.json)
-export const addComment = (userId,postId,content) =>
+export const addComment = (userId, postId, content) =>
     // Отправляем POST-запрос на эндпоинт /users
     fetch('http://localhost:3005/comments', {
         // Метод запроса

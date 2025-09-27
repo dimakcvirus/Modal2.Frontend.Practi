@@ -1,4 +1,4 @@
-export const updatePost = ({ id, imageUrl, title, content}) =>
+export const updatePost = ({ id, imageUrl, title, content }) =>
     fetch(`http://localhost:3005/posts/${id}`, {
         method: 'PATCH',
 
@@ -7,8 +7,8 @@ export const updatePost = ({ id, imageUrl, title, content}) =>
         },
 
         body: JSON.stringify({
-            image_url:imageUrl,
+            image_url: imageUrl,
             title,
-            content
+            content,
         }),
-    }).then((loadedPost)=> loadedPost.json())
+    }).then((loadedPost) => loadedPost.json());

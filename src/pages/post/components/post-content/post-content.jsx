@@ -4,11 +4,11 @@ import { H2, Icon } from '../../../../components';
 import { SpecialPanel } from '../special-panel/special-panel';
 
 const PostContentContainer = ({
-                                  className,
-                                  post: { id, title, imageUrl, content, publishedAt },
-                              }) => {
+    className,
+    post: { id, title, imageUrl, content, publishedAt },
+}) => {
     const navigate = useNavigate();
-    console.log(publishedAt)
+    console.log(publishedAt);
     return (
         <div className={className}>
             <img src={imageUrl} alt={title} />
@@ -16,16 +16,16 @@ const PostContentContainer = ({
             <SpecialPanel
                 id={id}
                 publishedAt={publishedAt}
-                margin='-20px 0 20px'
+                margin="-20px 0 20px"
                 editButton={
                     <Icon
-                        id='fa-pen-to-square'
-                        margin=' 0 10px 0 10px'
+                        id="fa-pen-to-square"
+                        margin=" 0 10px 0 10px"
                         onClick={() => navigate(`/post/${id}/edit`)}
                     />
                 }
             />
-            <div className='post-text'>{content}</div>
+            <div className="post-text">{content}</div>
         </div>
     );
 };

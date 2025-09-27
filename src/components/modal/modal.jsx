@@ -1,8 +1,12 @@
 import { Button } from '../button/button';
 import { useSelector } from 'react-redux';
-import { selectModalIsOpen, selectModalOnCancel, selectModalOnConfirm, selectModalText } from '../../selectors';
+import {
+    selectModalIsOpen,
+    selectModalOnCancel,
+    selectModalOnConfirm,
+    selectModalText,
+} from '../../selectors';
 import styled from 'styled-components';
-
 
 const ModalContainer = ({ className }) => {
     const isOpen = useSelector(selectModalIsOpen);
@@ -10,24 +14,26 @@ const ModalContainer = ({ className }) => {
     const onConfirm = useSelector(selectModalOnConfirm);
     const onCancel = useSelector(selectModalOnCancel);
 
-    if(!isOpen){
-        return null
+    if (!isOpen) {
+        return null;
     }
     return (
         <div className={className}>
-
-            <div className='overlay'></div>
-            <div className='box'>
+            <div className="overlay"></div>
+            <div className="box">
                 <h3>{text}</h3>
-                <div className='buttons'>
-                    <Button width='120px' onClick={onConfirm}>Да</Button>
-                    <Button width='120px' onClick={onCancel}>Отмена</Button>
+                <div className="buttons">
+                    <Button width="120px" onClick={onConfirm}>
+                        Да
+                    </Button>
+                    <Button width="120px" onClick={onCancel}>
+                        Отмена
+                    </Button>
                 </div>
             </div>
         </div>
     );
 };
-
 
 export const Modal = styled(ModalContainer)`
     position: fixed;
@@ -36,17 +42,17 @@ export const Modal = styled(ModalContainer)`
     bottom: 0;
     left: 0;
     z-index: 20;
-& .overlay{
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0,0,0,0.7);
-}
+    & .overlay {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+    }
     & .box {
         position: relative;
         width: 400px;
-        margin:0px auto;
-        padding:  0 20px 20px;
+        margin: 0px auto;
+        padding: 0 20px 20px;
         top: 50%;
         transform: translate(0, -50%);
         background-color: #fff;
@@ -57,7 +63,6 @@ export const Modal = styled(ModalContainer)`
     & .buttons {
         display: flex;
         justify-content: center;
-        gap:20px
+        gap: 20px;
     }
 `;
-

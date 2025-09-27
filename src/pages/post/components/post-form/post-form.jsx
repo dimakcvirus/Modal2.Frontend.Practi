@@ -9,25 +9,23 @@ import { savePostAsync } from '../../../../actions';
 import { useServerRequest } from '../../../../hooks';
 
 const PostFormContainer = ({
-                               className,
-                               post: { id, title, imageUrl, content, publishedAt },
-                           }) => {
-const [imageUrlValue, setImageUrlValue] = useState(imageUrl)
-    const [titleValue, setTitleValue] = useState(title)
+    className,
+    post: { id, title, imageUrl, content, publishedAt },
+}) => {
+    const [imageUrlValue, setImageUrlValue] = useState(imageUrl);
+    const [titleValue, setTitleValue] = useState(title);
     const contentRef = useRef(null);
 
-    useLayoutEffect(()=>{
+    useLayoutEffect(() => {
         setImageUrlValue(imageUrl);
         setTitleValue(title);
-    },[imageUrl,title])
+    }, [imageUrl, title]);
 
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const requestServer = useServerRequest();
     const onSave = () => {
-
         const newContent = sanitizeContent(contentRef.current.innerHTML);
-
 
         dispatch(
             savePostAsync(requestServer, {
@@ -36,32 +34,36 @@ const [imageUrlValue, setImageUrlValue] = useState(imageUrl)
                 title: titleValue,
                 content: newContent,
             }),
-        ).then(({id}) => navigate(`/post/${id}`));
-
+        ).then(({ id }) => navigate(`/post/${id}`));
     };
-    const onImageChange = ({ target}) => setImageUrlValue(target.value)
-    const onTitleChange = ({target}) => setTitleValue(target.value)
+    const onImageChange = ({ target }) => setImageUrlValue(target.value);
+    const onTitleChange = ({ target }) => setTitleValue(target.value);
     return (
         <div className={className}>
-            <Input value={imageUrlValue} placeholder='Изображение...' onChange={onImageChange} />
-            <Input value={titleValue} placeholder='Заголовок...' onChange={onTitleChange}/>
+            <Input
+                value={imageUrlValue}
+                placeholder="Изображение..."
+                onChange={onImageChange}
+            />
+            <Input
+                value={titleValue}
+                placeholder="Заголовок..."
+                onChange={onTitleChange}
+            />
 
             <SpecialPanel
                 id={id}
                 publishedAt={publishedAt}
-                margin='20px 0'
-                editButton={
-                    <Icon
-                        id='fa-floppy-disk'
-                        onClick={onSave}
-                    />
-                }
+                margin="20px 0"
+                editButton={<Icon id="fa-floppy-disk" onClick={onSave} />}
             />
             <div
                 ref={contentRef}
                 contentEditable={true}
                 suppressContentEditableWarning={true}
-                className='post-text'>{content}
+                className="post-text"
+            >
+                {content}
             </div>
         </div>
     );
@@ -77,7 +79,7 @@ export const PostForm = styled(PostFormContainer)`
         fonst-size: 18px;
         white-space: pre-line;
         border: 1px solid #000;
-        min-width:80px;
+        min-width: 80px;
         white-space: pre-line;
     }
 `;

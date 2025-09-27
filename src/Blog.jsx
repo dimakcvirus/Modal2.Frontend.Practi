@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { Routes, Route, Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { Header, Footer, Modal } from './components';
-import { Authorization, Post, Registration, Users } from './pages';
+import { Authorization, Main, Post, Registration, Users } from './pages';
 import { setUser } from './actions';
 import { sessions } from './bff/sessions';
 
@@ -33,18 +33,23 @@ function Blog() {
             return;
         }
         const currentUserData = JSON.parse(currentUserDataJSON);
-        dispatch(setUser({ ...currentUserData, roleId: Number(currentUserData.roleId) }));
+        dispatch(
+            setUser({
+                ...currentUserData,
+                roleId: Number(currentUserData.roleId),
+            }),
+        );
     }, [dispatch]);
     return (
         <AppColumn>
             <Header />
             <Page>
                 <Routes>
-                    <Route path='/' element={<div>Главная страница</div>} />
+                    <Route path='/' element={<Main />} />
                     <Route path='/login' element={<Authorization />} />
                     <Route path='/register' element={<Registration />} />
                     <Route path='/users' element={<Users />} />
-                    <Route path='/post' element={<Post/>} />
+                    <Route path='/post' element={<Post />} />
                     <Route path='/post/:id' element={<Post />} />
                     <Route path='/post/:id/edit' element={<Post />} />
                     <Route path='/post/:id/*' element={<div>Ошибка</div>} />

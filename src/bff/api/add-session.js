@@ -1,4 +1,3 @@
-
 export const addSession = (hash, user) =>
     fetch('http://localhost:3005/sessions', {
         method: 'POST',
@@ -8,5 +7,5 @@ export const addSession = (hash, user) =>
         body: JSON.stringify({
             hash,
             user,
-        })
-});
+        }),
+    });
