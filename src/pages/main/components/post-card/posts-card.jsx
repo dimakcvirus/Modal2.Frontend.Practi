@@ -3,7 +3,6 @@ import { Icon } from '../../../../components';
 import { Link } from 'react-router-dom';
 
 const postsCardContainer = ({ className, id, title, imageUrl, publishedAt, commentsCount }) => {
-    console.log('postcard', id, title);
 
 
     return (

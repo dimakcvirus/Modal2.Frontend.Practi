@@ -1,18 +1,22 @@
-import styled from 'styled-components';
 import { useEffect, useState } from 'react';
-import { PostCard } from './components';
+import { Pagination,PostCard } from './components';
 import { useServerRequest } from '../../hooks';
+import { PAGINATION_LIMIT} from '../../bff/constanst';
+import { getLastPageFromLinks } from '../../bff/utils'
+import styled from 'styled-components';
 
 const MainContainer = ({ className }) => {
     const [posts, setPosts] = useState([]);
+    const [page, setPage]= useState(1);
+    const [lastPage, setLastPage]= useState(1)
     const requestServer = useServerRequest();
-    console.log('posts', posts);
 
     useEffect(() => {
-        requestServer('fetchPosts').then((posts) => {
-            setPosts(posts.res);
+        requestServer('fetchPosts', page, PAGINATION_LIMIT).then(({res:{posts,links}}) => {
+            setPosts(posts);
+            setLastPage(getLastPageFromLinks(links))
         });
-    }, [requestServer]);
+    }, [requestServer, page]);
     return (
         <div className={className}>
             <div className='post-list'>
@@ -27,6 +31,8 @@ const MainContainer = ({ className }) => {
                     />
                 ))}
             </div>
+            { lastPage >1 &&( <Pagination setPage={setPage} lastPage={lastPage} page={page} />
+            )}
 
         </div>
     );
@@ -37,7 +43,7 @@ export const Main = styled(MainContainer)`
     & .post-list {
         display: flex;
         flex-wrap: wrap;
-        padding: 20px
+        justify-content: center;
     }
 
 `;

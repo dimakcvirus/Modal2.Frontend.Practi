@@ -8,7 +8,6 @@ const PostContentContainer = ({
     post: { id, title, imageUrl, content, publishedAt },
 }) => {
     const navigate = useNavigate();
-    console.log(publishedAt);
     return (
         <div className={className}>
             <img src={imageUrl} alt={title} />

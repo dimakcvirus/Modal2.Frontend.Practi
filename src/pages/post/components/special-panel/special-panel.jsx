@@ -6,7 +6,6 @@ import { useServerRequest } from '../../../../hooks';
 import styled from 'styled-components';
 
 const specialPanelContainer = ({ className, id, publishedAt, editButton }) => {
-    console.log(publishedAt);
     const dispatch = useDispatch();
     const navigate = useNavigate();
     const requestServer = useServerRequest();
