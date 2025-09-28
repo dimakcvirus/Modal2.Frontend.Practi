@@ -1,9 +1,9 @@
 import { transformPost } from '../transformers';
 
 // Функция получения списка всех пользователей
-export const getPosts = (page, limit) =>
+export const getPosts = (searchPhrase,page, limit) =>
     // Делаем GET-запрос на /users
-    fetch(`http://localhost:3005/posts?_page=${page}&_limit=${limit}`)
+    fetch(`http://localhost:3005/posts?title_like=${searchPhrase}&_page=${page}&_limit=${limit}`)
         .then((loadedPosts) =>
             Promise.all([
                 loadedPosts.json(),
