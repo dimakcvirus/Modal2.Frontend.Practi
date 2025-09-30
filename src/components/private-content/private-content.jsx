@@ -1,8 +1,9 @@
+import PropTypes from 'prop-types';
 import { useSelector} from'react-redux'
 import {Error} from '../error/error.jsx';
 import {selectUseRole} from '../../selectors';
 import {checkAccess} from '../../utils';
-import { ERROR } from '../../constanst';
+import { ERROR, PROP_TYPE } from '../../constanst';
 
 export const PrivateContent = ({ children,access, serverError=null }) => {
     const useRole = useSelector(selectUseRole)
@@ -12,4 +13,11 @@ export const PrivateContent = ({ children,access, serverError=null }) => {
 
     return  error ? <Error error={error}/> : (children);
 
+}
+
+
+PrivateContent.propTypes ={
+    children: PropTypes.node.isRequired,
+    access:PropTypes.arrayOf(PROP_TYPE.ROLE).isRequired,
+    serverError: PROP_TYPE.ERROR,
 }
