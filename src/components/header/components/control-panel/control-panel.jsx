@@ -9,6 +9,7 @@ import {
     selectUserSession,
 } from '../../../../selectors';
 import { logout } from '../../../../actions';
+import {checkAccess} from '../../../../utils';
 
 const RightAligned = styled.div`
     display: flex;
@@ -31,6 +32,9 @@ const ControlPanelContainer = ({ className }) => {
         dispatch(logout(session));
         sessionStorage.removeItem('userData');
     };
+
+
+    const isAdmin = checkAccess([ROLE.ADMIN],roleId)
 
     return (
         <div className={className}>
@@ -57,13 +61,17 @@ const ControlPanelContainer = ({ className }) => {
                     margin="10px 0 0 0"
                     onClick={() => navigate(-1)}
                 />
+                { isAdmin && (
+                    <>
+                        <Link to="/post">
+                            <Icon id="fa-file" margin="10px 0 0 10px" />
+                        </Link>
+                        <Link to="/users">
+                            <Icon id="fa-users" margin="10px 0 0 10px" />
+                        </Link>
+                    </>
+                )}
 
-                <Link to="/post">
-                    <Icon id="fa-file" margin="10px 0 0 10px" />
-                </Link>
-                <Link to="/users">
-                    <Icon id="fa-users" margin="10px 0 0 10px" />
-                </Link>
             </RightAligned>
         </div>
     );

@@ -6,7 +6,7 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { useServerRequest } from '../../hooks';
 import { useSelector, useDispatch } from 'react-redux';
 import { RESET_POST_DATA, loadPostAsync } from '../../actions';
-import { selectPost } from '../../selectors';
+import { selectPost, selectUseRole } from '../../selectors';
 import {ROLE} from '../../constanst';
 
 const PostContainer = ({ className }) => {
@@ -18,6 +18,7 @@ const PostContainer = ({ className }) => {
     const isEditing = !!useMatch('/post/:id/edit');
     const requestServer = useServerRequest();
     const post = useSelector(selectPost);
+
 
     useLayoutEffect(() => {
         dispatch(RESET_POST_DATA);
@@ -38,6 +39,7 @@ const PostContainer = ({ className }) => {
         return null
     }
 
+
     const SpecificPostPage = isCreating || isEditing ? (
         <PrivateContent access={[ROLE.ADMIN]} serverError={error} >
             <div className={className}>
@@ -48,6 +50,7 @@ const PostContainer = ({ className }) => {
     ) : (
         <div className={className}>
             <PostContent post={post} />
+
             <Comments comments={post.comments} postId={post.id} />
         </div>
     )

@@ -5,8 +5,10 @@ import {
     CLOSE_MODAL,
     removeCommentAsync,
 } from '../../../../../../actions';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useServerRequest } from '../../../../../../hooks';
+import { selectUseRole } from '../../../../../../selectors';
+import {ROLE} from '../../../../../../constanst';
 
 const CommentContainer = ({
     className,
@@ -18,6 +20,7 @@ const CommentContainer = ({
 }) => {
     const dispatch = useDispatch();
     const requestServer = useServerRequest();
+    const userRole = useSelector(selectUseRole)
 
     const onCommentRemove = (id) => {
         dispatch(
@@ -31,6 +34,9 @@ const CommentContainer = ({
             }),
         );
     };
+
+    const isAdminOrModerator = [ROLE.ADMIN,ROLE.MODERATOR].includes(userRole)
+
 
     return (
         <div className={className}>
@@ -57,12 +63,14 @@ const CommentContainer = ({
                 </div>
                 <div className="comment-text">{content}</div>
             </div>
+            {isAdminOrModerator && (
             <Icon
                 id="fa-trash"
                 size="21x"
                 margin="0 0 0 10px"
                 onClick={() => onCommentRemove(id)}
             />
+            )}
         </div>
     );
 };
